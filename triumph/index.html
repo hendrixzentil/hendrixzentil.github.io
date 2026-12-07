@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Board Room: Triumph Group | Hendrix Zentil</title>
+    <meta name="description" content="A study game over a Special Committee board deck on an unsolicited $18.00 per share cash offer for Triumph Group: explore every number on the slides, then face fifty Board questions.">
+    <meta name="theme-color" content="#000000">
+
+    <!-- Google Fonts (same families as the rest of the site) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Prata&family=Public+Sans:wght@400;600;700&family=Castoro:ital@0;1&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="game.css">
+</head>
+<body data-screen="home">
+    <a class="skip-link" href="#app">Skip to the game</a>
+
+    <!-- Navigation Bar (same as the home page) -->
+    <header class="site-header">
+        <a href="../index.html" class="brand">Hendrix Z.</a>
+        <nav aria-label="Site">
+            <ul>
+                <li><a href="../about.html">About</a></li>
+                <li><a href="../explore.html">Explore</a></li>
+                <li><a href="../contact.html">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main id="app" tabindex="-1">
+        <noscript><p class="noscript">The Board Room needs JavaScript to run.</p></noscript>
+
+        <!-- Landing -->
+        <section id="screen-home" class="screen home" aria-labelledby="home-title">
+            <div class="home-bg" id="home-bg" aria-hidden="true"></div>
+            <div class="home-inner">
+                <p class="eyebrow">Special Committee prep &middot; Triumph Group</p>
+                <h1 id="home-title" class="home-title" tabindex="-1">The Board Room</h1>
+                <p class="subtitle">Triumph Group: an unsolicited $18.00 offer, sixteen pages, fifty Board questions.</p>
+                <div class="mode-buttons">
+                    <button type="button" id="go-explore" class="mode mode-explore">
+                        <span class="mode-title">Explore</span>
+                        <span class="mode-desc">Click any number on the slides. See how it was derived, why it matters, and what the Board may ask.</span>
+                        <span class="mode-cta" aria-hidden="true">Open the deck &rarr;</span>
+                    </button>
+                    <button type="button" id="go-play" class="mode mode-play">
+                        <span class="mode-title">Play</span>
+                        <span class="mode-desc">Face the Board: recall covered numbers, find features on the page, explain them, answer directors.</span>
+                        <span class="mode-cta" aria-hidden="true">Take the seat &rarr;</span>
+                    </button>
+                </div>
+                <p class="home-stats" id="home-stats" hidden></p>
+                <p class="fineprint">A class project (FIN 396U, Pace University). Figures are the case study's numbers as of September 30, 2024. Not investment advice. Photograph: 대정 김, Pexels.</p>
+            </div>
+        </section>
+
+        <!-- Explore -->
+        <section id="screen-explore" class="screen explore" aria-label="Explore the deck" hidden>
+            <div class="ex-main">
+                <div class="toolbar">
+                    <button type="button" class="btn btn-ghost" data-go="home"><span aria-hidden="true">&larr;</span> Board Room</button>
+                    <div class="ex-heading">
+                        <h1 id="ex-title" class="ex-title" tabindex="-1">Page</h1>
+                        <div class="ex-progress-wrap">
+                            <span class="ex-progress-track" aria-hidden="true"><span id="ex-progress-bar" class="ex-progress-bar"></span></span>
+                            <span id="ex-progress" class="ex-progress"></span>
+                        </div>
+                    </div>
+                    <div class="toolbar-actions">
+                        <button type="button" id="ex-toggle" class="btn" aria-pressed="false">Show hotspots <kbd>H</kbd></button>
+                        <button type="button" id="ex-zoom" class="btn zoom-btn" aria-pressed="false">Zoom 2x</button>
+                        <button type="button" id="ex-play" class="btn btn-accent">Play this page</button>
+                    </div>
+                </div>
+                <div class="stage" id="ex-stage"></div>
+                <div class="navbar">
+                    <button type="button" id="ex-prev" class="btn nav-btn" aria-label="Previous page" title="Previous page (Left arrow)"><span aria-hidden="true">&lsaquo;</span></button>
+                    <nav class="chips" id="ex-chips" aria-label="Pages"></nav>
+                    <button type="button" id="ex-next" class="btn nav-btn" aria-label="Next page" title="Next page (Right arrow)"><span aria-hidden="true">&rsaquo;</span></button>
+                </div>
+            </div>
+            <aside class="panel" id="ex-panel" aria-label="Details" tabindex="-1"></aside>
+        </section>
+
+        <!-- Play -->
+        <section id="screen-play" class="screen play" aria-label="Face the Board" hidden>
+
+            <div id="play-setup" class="play-setup">
+                <div class="setup-card">
+                    <button type="button" class="btn btn-ghost btn-small" data-go="home"><span aria-hidden="true">&larr;</span> Board Room</button>
+                    <h1 id="setup-title" class="setup-title" tabindex="-1">Face the Board</h1>
+                    <p class="setup-intro">The directors have read the deck. You have not had time to rehearse. Every round is one question; a streak raises your multiplier and the Board's confidence.</p>
+
+                    <h2 class="setup-h2">Scope</h2>
+                    <div id="setup-scopes" class="options" role="group" aria-label="Scope"></div>
+
+                    <h2 class="setup-h2">Length</h2>
+                    <div id="setup-lengths" class="options options-len" role="group" aria-label="Length"></div>
+
+                    <ul class="rules">
+                        <li><span class="type-badge type-recall">Recall</span> The number is covered. Pick it from four. <kbd>1</kbd>&ndash;<kbd>4</kbd></li>
+                        <li><span class="type-badge type-find">Find</span> Click where a feature sits on the slide.</li>
+                        <li><span class="type-badge type-explain">Explain</span> Answer out loud, reveal, grade yourself. <kbd>Space</kbd> <kbd>Y</kbd> <kbd>N</kbd></li>
+                        <li><span class="type-badge type-board">Board question</span> A director asks. Same reveal and self-grade.</li>
+                    </ul>
+
+                    <p id="setup-note" class="setup-note" role="status"></p>
+                    <div class="setup-go">
+                        <button type="button" id="setup-start" class="btn btn-accent btn-big">Take your seat</button>
+                        <span id="setup-best" class="setup-best"></span>
+                    </div>
+                </div>
+            </div>
+
+            <div id="play-round" class="play-round" hidden>
+                <div class="hud">
+                    <div class="hud-item"><span class="hud-label">Round</span><span id="hud-round" class="hud-value">1 / 10</span></div>
+                    <div class="hud-item" id="hud-score-box"><span class="hud-label">Score</span><span id="hud-score" class="hud-value">0</span></div>
+                    <div class="hud-item" id="hud-streak-box"><span class="hud-label">Streak</span><span class="hud-value"><span id="hud-streak">0</span> <span id="hud-mult" class="hud-mult"></span></span></div>
+                    <div class="hud-item hud-conf">
+                        <span class="hud-label">Board confidence</span>
+                        <div id="conf-meter" class="conf-meter" role="progressbar" aria-label="Board confidence" aria-valuemin="0" aria-valuemax="100" aria-valuenow="60">
+                            <span id="conf-fill" class="conf-fill"></span>
+                        </div>
+                        <span id="conf-value" class="conf-value">60%</span>
+                    </div>
+                    <div class="hud-item hud-time"><span class="hud-label">Time</span><span id="hud-time" class="hud-value">20s</span></div>
+                    <div class="hud-actions">
+                        <button type="button" id="pl-zoom" class="btn btn-small zoom-btn" aria-pressed="false">Zoom 2x</button>
+                        <button type="button" id="hud-quit" class="btn btn-small btn-ghost-dark">End run</button>
+                    </div>
+                    <div id="timer" class="timer" aria-hidden="true"><span id="timer-fill" class="timer-fill"></span></div>
+                </div>
+                <div class="round-body">
+                    <div class="stage" id="pl-stage"></div>
+                    <aside class="panel" id="pl-panel" aria-label="Round"></aside>
+                </div>
+            </div>
+
+            <div id="play-end" class="play-end" hidden>
+                <div class="end-card" id="end-card">
+                    <p class="eyebrow">The Board has voted</p>
+                    <h1 id="end-title" class="end-title" tabindex="-1">Verdict</h1>
+                    <div id="end-body"></div>
+                    <div class="end-actions">
+                        <button type="button" id="end-again" class="btn btn-accent btn-big">Play again</button>
+                        <button type="button" id="end-setup" class="btn btn-big">Change settings</button>
+                        <button type="button" id="end-explore" class="btn btn-big">Explore</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+    <div id="live" class="sr-only" aria-live="polite"></div>
+
+    <script src="data/deck.js"></script>
+    <script src="game.js"></script>
+</body>
+</html>
